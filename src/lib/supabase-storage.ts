@@ -17,7 +17,7 @@ export interface ResultadoSubida {
     height: number;
 }
 
-const BUCKET = process.env.SUPABASE_STORAGE_BUCKET || "sorteos-media";
+const BUCKET = process.env.SUPABASE_STORAGE_BUCKET || "media";
 
 function getSupabaseAdmin() {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

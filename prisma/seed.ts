@@ -5,7 +5,7 @@ const prisma = new PrismaClient();
 
 async function main() {
     const adminEmail = (
-        process.env.SEED_ADMIN_EMAIL || "admin@bosque.com"
+        process.env.SEED_ADMIN_EMAIL || "admin@dgales.com"
     )
         .trim()
         .toLowerCase();
@@ -23,8 +23,8 @@ async function main() {
             nombreComercial: "Sorteos y Promociones",
             slogan: "Participa fácil, transparente y al instante",
             whatsappNumero: "",
-            colorPrimario: "#1572fcff",
-            colorSecundario: "#0F172A",
+            colorPrimario: "#fc15b7ff",
+            colorSecundario: "#f7f7f7d0",
             terminosGenerales:
                 "Los términos y condiciones generales se administran desde el panel de configuración.",
             textoPiePagina: "Todos los derechos reservados.",

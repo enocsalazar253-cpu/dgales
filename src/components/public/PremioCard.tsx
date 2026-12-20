@@ -1,3 +1,4 @@
+// src/components/public/PremioCard.tsx
 "use client";
 
 import Link from "next/link";
@@ -74,43 +75,33 @@ export default function PremioCard({
             : `/premios/${premio.slug}`;
 
     return (
-        <article
-            className={`group flex flex-col overflow-hidden rounded-3xl border bg-slate-900/60 shadow-xl transition ${esProximamente
-                ? "border-purple-500/35 hover:border-purple-400/60"
-                : "border-slate-800/90 hover:border-slate-700"
-                }`}
-        >
-            {/* Zona visual con imagen PNG animada */}
-            <div className="relative flex h-60 items-center justify-center overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900/80 to-slate-950 p-6">
+        <article className="group flex flex-col overflow-hidden rounded-[28px] border border-white/25 bg-[#2D0B47]/55 shadow-[0_18px_40px_rgba(20,5,35,0.35)] backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/45 hover:bg-[#2D0B47]/70">
+            {/* Zona visual con fondo limpio/transparente para lucir el PNG */}
+            <div className="relative flex h-60 items-center justify-center overflow-hidden p-6">
                 <div
-                    className="pointer-events-none absolute h-40 w-40 rounded-full opacity-20 blur-2xl transition group-hover:opacity-35"
-                    style={{
-                        backgroundColor: esProximamente ? "#a855f7" : colorPrimario,
-                    }}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute h-40 w-40 rounded-full bg-[#B84FFF]/30 blur-3xl transition group-hover:scale-110"
                 />
 
                 {/* Badges superiores */}
                 <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-2">
                     {esProximamente ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-purple-400/50 bg-purple-500/25 px-3 py-1 text-xs font-black uppercase tracking-wider text-purple-200 shadow backdrop-blur-sm">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-xs font-black uppercase tracking-wider text-[#6C1297] shadow">
                             <Clock className="h-3.5 w-3.5" />
                             Próximamente
                         </span>
                     ) : premio.esDePago ? (
-                        <span
-                            className="rounded-full px-3 py-1 text-xs font-extrabold text-slate-950 shadow"
-                            style={{ backgroundColor: colorPrimario }}
-                        >
+                        <span className="rounded-full bg-white px-3.5 py-1 text-xs font-black text-[#2D0B47] shadow">
                             S/ {premio.precioTicket.toFixed(2)}
                         </span>
                     ) : (
-                        <span className="rounded-full bg-emerald-400 px-3 py-1 text-xs font-extrabold text-slate-950 shadow">
+                        <span className="rounded-full bg-emerald-400 px-3.5 py-1 text-xs font-black text-slate-950 shadow">
                             GRATIS
                         </span>
                     )}
 
                     {premio.destacado && !esProximamente && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-500/20 px-2.5 py-1 text-[11px] font-bold text-amber-300">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-yellow-300/50 bg-yellow-400/20 px-2.5 py-1 text-[11px] font-bold text-yellow-200 backdrop-blur-sm">
                             <Sparkles className="h-3 w-3" />
                             Destacado
                         </span>
@@ -122,48 +113,50 @@ export default function PremioCard({
                         src={premio.imagenPrincipalUrl}
                         alt={premio.titulo}
                         animacion={premio.animacionImagen}
-                        className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.65)]"
+                        className="h-full w-full object-contain drop-shadow-[0_18px_24px_rgba(15,5,30,0.65)] transition-transform duration-300 group-hover:scale-105"
                     />
                 </div>
             </div>
 
             {/* Cuerpo de la tarjeta */}
-            <div className="flex flex-1 flex-col justify-between space-y-4 p-5">
+            <div className="flex flex-1 flex-col justify-between space-y-4 border-t border-white/15 bg-black/15 p-5">
                 <div className="space-y-3">
                     <div>
                         <h3 className="text-lg font-extrabold leading-snug text-white">
                             {premio.titulo}
                         </h3>
                         {premio.subtitulo && (
-                            <p className="mt-1 text-xs text-slate-400">{premio.subtitulo}</p>
+                            <p className="mt-1 text-xs text-purple-100/80">
+                                {premio.subtitulo}
+                            </p>
                         )}
                     </div>
 
                     {esProximamente ? (
-                        <div className="space-y-2 rounded-2xl border border-purple-500/30 bg-purple-500/10 p-3.5 text-xs text-purple-100">
-                            <p className="flex items-center gap-1.5 font-bold text-purple-200">
-                                <Sparkles className="h-3.5 w-3.5 shrink-0 text-purple-300" />
+                        <div className="space-y-1.5 rounded-2xl border border-white/20 bg-white/10 p-3.5 text-xs text-purple-100">
+                            <p className="flex items-center gap-1.5 font-bold text-white">
+                                <Sparkles className="h-3.5 w-3.5 shrink-0 text-yellow-300" />
                                 Nuevo sorteo en preparación
                             </p>
-                            <p className="leading-relaxed text-purple-100/80">
+                            <p className="leading-relaxed text-purple-100/85">
                                 Muy pronto anunciaremos la fecha oficial, precio de tickets y
                                 descuentos especiales para este premio.
                             </p>
                         </div>
                     ) : (
                         <>
-                            {/* Descuento por cantidad de tickets (sin referidos) */}
+                            {/* Descuento por cantidad */}
                             {tramosDescuento.length > 0 && (
-                                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
-                                    <div className="flex items-center gap-1.5 font-bold text-emerald-300">
+                                <div className="rounded-2xl border border-emerald-300/30 bg-emerald-500/15 p-3 text-xs text-emerald-100">
+                                    <div className="flex items-center gap-1.5 font-bold text-emerald-200">
                                         <Tag className="h-3.5 w-3.5 shrink-0" />
-                                        <span>Descuentos por cantidad de tickets:</span>
+                                        <span>Descuentos por cantidad:</span>
                                     </div>
                                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                                         {tramosDescuento.map((t) => (
                                             <span
                                                 key={t.minTickets}
-                                                className="rounded-lg border border-emerald-500/30 bg-slate-950/70 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-200"
+                                                className="rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-white"
                                             >
                                                 {t.minTickets}+ tk: -S/ {t.descuentoSoles}
                                             </span>
@@ -172,10 +165,10 @@ export default function PremioCard({
                                 </div>
                             )}
 
-                            {/* Info de referidos si aplica */}
+                            {/* Referidos */}
                             {premio.usaReferidos && (
-                                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
-                                    <div className="flex items-center gap-2 font-bold text-emerald-300">
+                                <div className="rounded-2xl border border-emerald-300/30 bg-emerald-500/15 p-3 text-xs text-emerald-100">
+                                    <div className="flex items-center gap-2 font-bold text-emerald-200">
                                         <Users className="h-3.5 w-3.5 shrink-0" />
                                         <span>
                                             Meta de referidos: {totalMetaVisual}{" "}
@@ -185,7 +178,7 @@ export default function PremioCard({
                                         </span>
                                     </div>
                                     {premio.premioAutomaticoReferido && (
-                                        <p className="mt-1 flex items-center gap-1.5 text-[11px] text-emerald-100/90">
+                                        <p className="mt-1 flex items-center gap-1.5 text-[11px] text-white/90">
                                             <Gift className="h-3 w-3 shrink-0" />
                                             Premio directo: {premio.premioAutomaticoReferido}
                                         </p>
@@ -202,49 +195,42 @@ export default function PremioCard({
                                 />
                             )}
 
-                            {/* Barra de progreso de tickets si tiene stock máximo */}
+                            {/* Stock */}
                             {premio.mostrarStock &&
                                 premio.maxTicketsTotal &&
                                 porcentajeAvance !== null && (
                                     <div className="space-y-1.5">
-                                        <div className="flex items-center justify-between text-[11px] text-slate-400">
+                                        <div className="flex items-center justify-between text-[11px] text-purple-100/80">
                                             <span className="inline-flex items-center gap-1">
                                                 <Ticket className="h-3 w-3" />
                                                 Serie {premio.serieTicket}
                                             </span>
-                                            <span className="font-semibold text-slate-200">
+                                            <span className="font-bold text-white">
                                                 {porcentajeAvance}% ocupado
                                             </span>
                                         </div>
-                                        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                                        <div className="h-2 w-full overflow-hidden rounded-full bg-white/15">
                                             <div
-                                                className="h-full rounded-full transition-all"
-                                                style={{
-                                                    width: `${porcentajeAvance}%`,
-                                                    backgroundColor: colorPrimario,
-                                                }}
+                                                className="h-full rounded-full bg-white transition-all"
+                                                style={{ width: `${porcentajeAvance}%` }}
                                             />
                                         </div>
                                     </div>
                                 )}
 
-                            {/* Fecha y hora exacta del sorteo */}
-                            <div className="space-y-1.5 rounded-2xl border border-slate-800/80 bg-slate-950/60 p-3 text-[11px] text-slate-300">
+                            {/* Fecha y canal en vivo */}
+                            <div className="space-y-1.5 rounded-2xl border border-white/15 bg-white/10 p-3 text-[11px] text-purple-100">
                                 <div className="flex items-center gap-1.5 font-semibold text-white">
-                                    <Calendar
-                                        className="h-3.5 w-3.5 shrink-0"
-                                        style={{ color: colorPrimario }}
-                                    />
+                                    <Calendar className="h-3.5 w-3.5 shrink-0 text-yellow-300" />
                                     <span>Sorteo: {formatearFechaHora(premio.fechaSorteo)}</span>
                                 </div>
 
                                 {premio.fechaEntrega && (
-                                    <p className="text-slate-400">
+                                    <p className="text-purple-100/80">
                                         Entrega: {formatearSoloFecha(premio.fechaEntrega)}
                                     </p>
                                 )}
 
-                                {/* Canal de red social del sorteo en vivo en 1 clic */}
                                 {(premio.canalSorteoNombre || premio.canalSorteoUrl) && (
                                     <div className="pt-1">
                                         {premio.canalSorteoUrl ? (
@@ -252,9 +238,9 @@ export default function PremioCard({
                                                 href={premio.canalSorteoUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25 hover:text-white"
+                                                className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold text-white transition hover:bg-white hover:text-[#2D0B47]"
                                             >
-                                                <Tv className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+                                                <Tv className="h-3.5 w-3.5 shrink-0" />
                                                 <span>
                                                     En vivo por{" "}
                                                     {premio.canalSorteoNombre || "nuestro canal"}
@@ -262,7 +248,7 @@ export default function PremioCard({
                                                 <ExternalLink className="h-3 w-3 shrink-0" />
                                             </a>
                                         ) : (
-                                            <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-sky-300">
+                                            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white">
                                                 <Tv className="h-3.5 w-3.5 shrink-0" />
                                                 Transmisión: {premio.canalSorteoNombre}
                                             </span>
@@ -274,30 +260,29 @@ export default function PremioCard({
                     )}
                 </div>
 
-                {/* Acciones */}
+                {/* Acciones con botones blancos */}
                 <div className="space-y-2 pt-2">
                     {esProximamente ? (
                         <Link
                             href={hrefAccion}
-                            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-purple-500/40 bg-purple-500/15 px-4 py-3 text-sm font-extrabold text-purple-200 transition hover:bg-purple-500/25"
+                            className="flex w-full items-center justify-center gap-2 rounded-full bg-white/90 px-4 py-3 text-sm font-black text-[#2D0B47] shadow-lg transition hover:bg-white"
                         >
-                            <Clock className="h-4 w-4" />
+                            <Clock className="h-4 w-4 text-[#6C1297]" />
                             Ver adelanto • Próximamente
                         </Link>
                     ) : !premio.esDePago ? (
                         <Link
                             href={hrefAccion}
-                            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-400 px-4 py-3 text-sm font-extrabold text-slate-950 shadow-lg transition hover:bg-emerald-300"
+                            className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-black text-[#2D0B47] shadow-lg transition hover:scale-[1.01] hover:bg-[#FBF6FF]"
                         >
-                            <IdCard className="h-4 w-4" />
+                            <IdCard className="h-4 w-4 text-emerald-600" />
                             Participar gratis con mi DNI
                             <ArrowRight className="h-4 w-4" />
                         </Link>
                     ) : (
                         <Link
                             href={hrefAccion}
-                            style={{ backgroundColor: colorPrimario }}
-                            className="flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-extrabold text-slate-950 shadow-lg transition hover:brightness-110"
+                            className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm font-black text-[#2D0B47] shadow-lg transition hover:scale-[1.01] hover:bg-[#FBF6FF]"
                         >
                             Participar ahora
                             <ArrowRight className="h-4 w-4" />
@@ -308,7 +293,7 @@ export default function PremioCard({
                         <button
                             type="button"
                             onClick={() => onVerTerminos(premio)}
-                            className="flex w-full items-center justify-center gap-1.5 rounded-xl py-1.5 text-xs font-medium text-slate-400 transition hover:text-slate-200"
+                            className="flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 text-xs font-medium text-purple-100/80 transition hover:text-white"
                         >
                             <FileText className="h-3.5 w-3.5" />
                             Ver términos de este premio

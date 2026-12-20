@@ -23,13 +23,17 @@ export default async function HomePage() {
 
   return (
     <div
-      style={estilosMarca}
-      className="flex min-h-screen flex-col bg-[#090d16] text-slate-100"
+      style={{
+        ...estilosMarca,
+        background:
+          "linear-gradient(180deg, #2D0B47 0%, #5D2286 28%, #8B31D6 56%, #5D2286 80%, #2D0B47 100%)",
+      }}
+      className="flex min-h-screen flex-col text-white"
     >
       <NavbarPublico config={config} />
 
       <main className="flex-1">
-        {/* 1. Abanico interactivo de cartas justo debajo del header */}
+        {/* 1. Tendedero navideño interactivo de premios en PNG transparente */}
         <AbanicoPremios
           premios={premios}
           colorPrimario={config.colorPrimario}
@@ -38,7 +42,7 @@ export default async function HomePage() {
         {/* 2. Grilla completa de premios */}
         <GrillaPremios premios={premios} colorPrimario={config.colorPrimario} />
 
-        {/* 3. Banners combinados con el fondo + "Participa fácil, transparente y al instante" */}
+        {/* 3. Banners promocionales + pasos */}
         <HeroBanners
           config={config}
           banners={banners}

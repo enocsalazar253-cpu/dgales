@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --background: #090d16;
+  --background: #2d0b47;
   --foreground: #f8fafc;
-  --brand-primary: #f59e0b;
-  --brand-secondary: #0f172a;
+  --brand-primary: #b84fff;
+  --brand-secondary: #2d0b47;
 }
 
 html {
@@ -32,6 +32,43 @@ body {
 
 .animate-sheen {
   animation: sheen 2.8s ease-in-out infinite;
+}
+
+/* Luces navideñas del tendedero */
+@keyframes twinkle-light {
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle-light 2.2s ease-in-out infinite;
+}
+
+/* Balanceo suave tipo ropa colgada con brisa */
+@keyframes clothesline-sway {
+
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.animate-clothesline-sway {
+  transform-origin: top center;
+  animation: clothesline-sway 4.4s ease-in-out infinite;
 }
 
 /* Impresión profesional en hojas A4 (16 tickets por hoja) */
